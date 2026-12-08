@@ -15,3 +15,18 @@ export function isPhoneIdentifier(raw: string) {
 export function companyUsername(userId: string) {
   return `company_${userId.replaceAll('-', '').slice(0, 20)}`;
 }
+
+/**
+ * Internal login address for a phone-only company account.
+ *
+ * Supabase phone sign-in needs an SMS provider that is not connected, so the
+ * account keeps the mobile number as its identity in `transport_companies`
+ * while Auth stores a deterministic, undeliverable email in the background.
+ * Signing in with the phone number therefore becomes an email + password sign-in.
+ */
+export const PHONE_LOGIN_DOMAIN = 'company.thabet-trip.app';
+
+export function companyPhoneEmail(rawPhone: string) {
+  const digits = normalizeCompanyPhone(rawPhone).replace(/\D/g, '');
+  return `phone_${digits}@${PHONE_LOGIN_DOMAIN}`;
+}

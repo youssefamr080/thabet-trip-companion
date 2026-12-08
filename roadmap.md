@@ -18,8 +18,9 @@
 - [ ] Confirm the owner receives the activation email (needs a configured email sender).
 
 ## Current increment — simple company accounts
-- [ ] Simplify adding a tourism company to its essential details.
-- [ ] Allow account access by either mobile number or email address.
+- [x] Simplify adding a tourism company to its essential details.
+- [x] Allow account access by either mobile number or email address.
+- [x] Let the administrator delete a company, archiving it when booking history must be preserved.
 - [ ] Verify the simplified creation and sign-in flows for both contact methods.
 
 ## Current increment — company staff permissions

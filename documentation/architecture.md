@@ -37,10 +37,11 @@ Explicit Data API grants accompany RLS. Existing confirmed legacy seat approvals
 - `/reset-password`: invitation/recovery password setup.
 - `/dashboard` and `/manage/*`: client-gated authenticated workspace; server reads enforce permissions independently.
 - `getWorkspace`: validates roles and active company membership, then returns only rows RLS permits.
-- `saveCompany`: administrator-only create/update; new account invitations, immutable login email, failure cleanup for newly created accounts.
+- `saveCompany`: administrator-only create/update; new account invitations, immutable login email, failure cleanup for newly created accounts. Phone accounts use a deterministic internal email because no SMS provider is connected.
+- `deleteCompany`: administrator-only; deletes the company, role and auth account only when it has no bookings, otherwise archives it to preserve financial history.
 - `decide`: authenticated database procedure; final authorization in the database.
 - `claimOwner`: verifies the designated email and its confirmation with the Auth server before role provisioning.
-- `login`: validates credentials through Auth, then rejects suspended companies.
+- `login`: validates credentials through Auth, then rejects suspended companies. Phone identifiers resolve to the company's internal login email and lazily migrate older phone-only accounts.
 - `inviteOwner`: fixed-recipient invitation with an allowlisted same-origin recovery destination. Delivery throttling currently depends on the Auth service; application-level rate limiting remains a later hardening task.
 
 ## Target module and schema map — not implemented yet

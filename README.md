@@ -25,7 +25,9 @@ bunx vitest run --maxWorkers=2
 2. Follow the emailed invitation and set a password. Owner privileges are claimed only after the Auth server verifies the designated email and confirmation.
 3. From the signed-in administrator workspace, add companies. New company accounts receive an invitation rather than a password chosen by an administrator.
 4. Existing company login email is read-only; other company fields, payment permissions, credit limits and active status can be updated by the administrator.
-5. Suspended companies lose workspace and direct record access even if they still have a session.
+5. Phone-based company accounts sign in with the mobile number and password. Because no SMS provider is connected, Auth stores a deterministic internal address (`phone_<digits>@company.thabet-trip.app`) instead of requiring a phone login. Accounts created before this change are migrated automatically on their first phone sign-in without touching any real email.
+6. The administrator can delete a company. A company with no bookings is removed together with its authentication account and role; a company with booking history is archived (`active = false`) so financial records remain auditable.
+7. Suspended companies lose workspace and direct record access even if they still have a session.
 6. Google/Lovable sign-in is enabled, but sign-in alone does not assign operational permissions. Unassigned accounts cannot open company records.
 
 ## Delivery status
