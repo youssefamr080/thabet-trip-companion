@@ -70,7 +70,8 @@ export const claimOwner = createServerFn({method:'POST'}).middleware([requireSup
 export const inviteOwner = createServerFn({method:'POST'}).inputValidator(z.object({origin:z.url()})).handler(async({data})=>{
  const redirectTo=`${ownerActivationOrigin(data.origin)}/reset-password`;
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {error}=await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo});
+ const {count,error:countError}=await supabaseAdmin.from('user_roles').select('id',{count:'exact',head:true}).eq('role','admin');
+ const {error}=countError||(count??0)>0?{error:new Error('owner exists')}:await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo});
  if(error){
   const key=process.env['SUPABASE_PUBLISHABLE_KEY'];const url=process.env['SUPABASE_URL'];if(!key||!url)throw new Error('الخدمة غير متاحة');
   const auth=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(key.startsWith('sb_')&&h.get('Authorization')===`Bearer ${key}`)h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
