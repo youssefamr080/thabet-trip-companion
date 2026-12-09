@@ -234,36 +234,79 @@ export type Database = {
       transport_trips: {
         Row: {
           active: boolean
+          arrive_time: string
+          child_price: number
+          company_id: string | null
           created_at: string
           depart_time: string
+          description: string
+          destination: string
+          discount_percent: number
+          extra_fee: number
           id: string
+          origin: string
           price: number
           route: string
+          status: string
+          stops: string[]
+          title: string
           travel_date: string
+          trip_type: string
           vehicle_id: string
         }
         ComputedFields: never
         Insert: {
           active?: boolean
+          arrive_time?: string
+          child_price?: number
+          company_id?: string | null
           created_at?: string
           depart_time?: string
+          description?: string
+          destination?: string
+          discount_percent?: number
+          extra_fee?: number
           id?: string
+          origin?: string
           price: number
           route: string
+          status?: string
+          stops?: string[]
+          title?: string
           travel_date: string
+          trip_type?: string
           vehicle_id: string
         }
         Update: {
           active?: boolean
+          arrive_time?: string
+          child_price?: number
+          company_id?: string | null
           created_at?: string
           depart_time?: string
+          description?: string
+          destination?: string
+          discount_percent?: number
+          extra_fee?: number
           id?: string
+          origin?: string
           price?: number
           route?: string
+          status?: string
+          stops?: string[]
+          title?: string
           travel_date?: string
+          trip_type?: string
           vehicle_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "transport_trips_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "transport_companies"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "transport_trips_vehicle_id_fkey"
             columns: ["vehicle_id"]
@@ -351,6 +394,7 @@ export type Database = {
     Functions: {
       book_trip_seats: {
         Args: {
+          _children?: number
           _company_id: string
           _method: string
           _passenger: string

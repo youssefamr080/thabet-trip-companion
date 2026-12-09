@@ -15,6 +15,13 @@
       "when": 1796834547064,
       "tag": "0001_restrict_has_role_to_self",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796834741590,
+      "tag": "0002_trip_details_and_pricing",
+      "breakpoints": true
     }
   ]
 }
